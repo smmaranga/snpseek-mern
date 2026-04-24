@@ -1,0 +1,290 @@
+[
+  {
+    "id": "Q01",
+    "type": "prefix",
+    "label": "Prefix 'ir' (107 expected)",
+    "manticore_avg_ms": 95.09,
+    "vs_mongodb": {
+      "mongo_avg_ms": 3299.78,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 34.7
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 863.81,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 9.08
+    }
+  },
+  {
+    "id": "Q02",
+    "type": "prefix",
+    "label": "Prefix 'sin' (6 expected)",
+    "manticore_avg_ms": 3.89,
+    "vs_mongodb": {
+      "mongo_avg_ms": 111.12,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 28.57
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 59.57,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 15.31
+    }
+  },
+  {
+    "id": "Q03",
+    "type": "prefix",
+    "label": "Prefix 'mal' (10 expected)",
+    "manticore_avg_ms": 7.47,
+    "vs_mongodb": {
+      "mongo_avg_ms": 253.69,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 33.96
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 85.89,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 11.5
+    }
+  },
+  {
+    "id": "Q04",
+    "type": "prefix",
+    "label": "Prefix 'pin' (8 expected)",
+    "manticore_avg_ms": 4.12,
+    "vs_mongodb": {
+      "mongo_avg_ms": 263.04,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 63.84
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 49.34,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 11.98
+    }
+  },
+  {
+    "id": "Q05",
+    "type": "prefix",
+    "label": "Prefix 'gen' (5 expected)",
+    "manticore_avg_ms": 4.08,
+    "vs_mongodb": {
+      "mongo_avg_ms": 201.94,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 49.5
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 44.65,
+      "statistic": 0.0,
+      "p_value": 2e-06,
+      "significant": true,
+      "faster_by_x": 10.94
+    }
+  },
+  {
+    "id": "Q06",
+    "type": "keyword",
+    "label": "Keyword 'philippines' (229 expected)",
+    "manticore_avg_ms": 10.98,
+    "vs_mongodb": {
+      "mongo_avg_ms": 298.51,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 27.19
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 328.9,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 29.95
+    }
+  },
+  {
+    "id": "Q07",
+    "type": "keyword",
+    "label": "Keyword 'ind3' (subpop keyword)",
+    "manticore_avg_ms": 18.81,
+    "vs_mongodb": {
+      "mongo_avg_ms": 633.51,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 33.68
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 305.08,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 16.22
+    }
+  },
+  {
+    "id": "Q08",
+    "type": "keyword",
+    "label": "Keyword 'indx' (614 expected)",
+    "manticore_avg_ms": 21.37,
+    "vs_mongodb": {
+      "mongo_avg_ms": 342.23,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 16.01
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 219.48,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 10.27
+    }
+  },
+  {
+    "id": "Q09",
+    "type": "filter",
+    "label": "Country: Philippines (229 records)",
+    "manticore_avg_ms": 10.83,
+    "vs_mongodb": {
+      "mongo_avg_ms": 135.8,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 12.54
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 91.55,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 8.45
+    }
+  },
+  {
+    "id": "Q10",
+    "type": "filter",
+    "label": "Subpop: indx (614 records)",
+    "manticore_avg_ms": 21.43,
+    "vs_mongodb": {
+      "mongo_avg_ms": 203.61,
+      "statistic": 0.0,
+      "p_value": 2e-06,
+      "significant": true,
+      "faster_by_x": 9.5
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 164.81,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 7.69
+    }
+  },
+  {
+    "id": "Q11",
+    "type": "combined",
+    "label": "Prefix 'ir' + Philippines (85 in Manticore)",
+    "manticore_avg_ms": 11.12,
+    "vs_mongodb": {
+      "mongo_avg_ms": 1229.72,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 110.59
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 468.81,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 42.16
+    }
+  },
+  {
+    "id": "Q12",
+    "type": "combined",
+    "label": "Prefix 'pin' + subpop=indx",
+    "manticore_avg_ms": 3.55,
+    "vs_mongodb": {
+      "mongo_avg_ms": 135.91,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 38.28
+    },
+    "vs_atlas": {
+      "atlas_avg_ms": 45.81,
+      "statistic": 0.0,
+      "p_value": 0.0,
+      "significant": true,
+      "faster_by_x": 12.9
+    }
+  },
+  {
+    "id": "Q13",
+    "type": "range",
+    "label": "Range: grwt100 3\u00e2\u20ac\u201c5 (374 records)",
+    "manticore_avg_ms": 16.65
+  },
+  {
+    "id": "Q14",
+    "type": "range",
+    "label": "Range: hdg_80head 80\u00e2\u20ac\u201c90 (447 records)",
+    "manticore_avg_ms": 17.97
+  },
+  {
+    "id": "Q15",
+    "type": "range",
+    "label": "Range: plt_post 30\u00e2\u20ac\u201c50 (235 records)",
+    "manticore_avg_ms": 11.43
+  },
+  {
+    "id": "Q16",
+    "type": "categorical",
+    "label": "Cat: pth_v2=5 (704 records)",
+    "manticore_avg_ms": 24.54
+  },
+  {
+    "id": "Q17",
+    "type": "categorical",
+    "label": "Cat: awpr_repro=1 (266 records)",
+    "manticore_avg_ms": 11.51
+  },
+  {
+    "id": "Q18",
+    "type": "categorical",
+    "label": "Cat: endo=1 (1965 records)",
+    "manticore_avg_ms": 59.24
+  },
+  {
+    "id": "Q19",
+    "type": "multi",
+    "label": "Multi: Philippines + awpr_repro=1 (18 records)",
+    "manticore_avg_ms": 4.13
+  },
+  {
+    "id": "Q20",
+    "type": "multi",
+    "label": "Multi: 'ir' + Philippines + pth_v2=5",
+    "manticore_avg_ms": 4.63
+  }
+]

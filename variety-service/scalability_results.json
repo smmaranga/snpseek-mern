@@ -1,0 +1,303 @@
+{
+  "meta": {
+    "run_at": "2026-04-18T15:01:20.989Z",
+    "real_record_count": 3000,
+    "synthetic_method": "weighted-random from real data profile + gaussLike numerics",
+    "top_subpopulation": "indx",
+    "top_country": "China"
+  },
+  "results": [
+    {
+      "size": 3000,
+      "real_records": 3000,
+      "synthetic_records": 0,
+      "indexing_ms": 165,
+      "indexing_mongo_ms": 84,
+      "queries": {
+        "BQ1": {
+          "label": "Prefix 'ir'",
+          "type": "prefix",
+          "avg_ms": 5.46,
+          "p95_ms": 5.73,
+          "min_ms": 4.92,
+          "max_ms": 5.73
+        },
+        "BQ2": {
+          "label": "Keyword 'philippines'",
+          "type": "keyword",
+          "avg_ms": 1.82,
+          "p95_ms": 2.08,
+          "min_ms": 1.67,
+          "max_ms": 2.08
+        },
+        "BQ3": {
+          "label": "Subpop: indx",
+          "type": "filter",
+          "avg_ms": 2.85,
+          "p95_ms": 3.8,
+          "min_ms": 2.28,
+          "max_ms": 3.8
+        },
+        "BQ4": {
+          "label": "Prefix 'ir' + PH",
+          "type": "combined",
+          "avg_ms": 3.45,
+          "p95_ms": 5.75,
+          "min_ms": 2.5,
+          "max_ms": 5.75
+        },
+        "BQ5": {
+          "label": "grwt100 3–5",
+          "type": "range",
+          "avg_ms": 2.61,
+          "p95_ms": 3.02,
+          "min_ms": 2.2,
+          "max_ms": 3.02
+        },
+        "BQ6": {
+          "label": "hdg_80head 80–90",
+          "type": "range",
+          "avg_ms": 2.57,
+          "p95_ms": 5.02,
+          "min_ms": 2.04,
+          "max_ms": 5.02
+        },
+        "BQ7": {
+          "label": "pth_v2=5",
+          "type": "categorical",
+          "avg_ms": 2.49,
+          "p95_ms": 3.14,
+          "min_ms": 2.11,
+          "max_ms": 3.14
+        },
+        "BQ8": {
+          "label": "PH + awpr_repro=1",
+          "type": "multi",
+          "avg_ms": 2.03,
+          "p95_ms": 2.43,
+          "min_ms": 1.74,
+          "max_ms": 2.43
+        }
+      }
+    },
+    {
+      "size": 10000,
+      "real_records": 3000,
+      "synthetic_records": 7000,
+      "indexing_ms": 526,
+      "indexing_mongo_ms": 190,
+      "queries": {
+        "BQ1": {
+          "label": "Prefix 'ir'",
+          "type": "prefix",
+          "avg_ms": 10.49,
+          "p95_ms": 11.67,
+          "min_ms": 9.39,
+          "max_ms": 11.67
+        },
+        "BQ2": {
+          "label": "Keyword 'philippines'",
+          "type": "keyword",
+          "avg_ms": 5.04,
+          "p95_ms": 5.69,
+          "min_ms": 4.5,
+          "max_ms": 5.69
+        },
+        "BQ3": {
+          "label": "Subpop: indx",
+          "type": "filter",
+          "avg_ms": 5.65,
+          "p95_ms": 12.21,
+          "min_ms": 4.35,
+          "max_ms": 12.21
+        },
+        "BQ4": {
+          "label": "Prefix 'ir' + PH",
+          "type": "combined",
+          "avg_ms": 5.56,
+          "p95_ms": 5.95,
+          "min_ms": 5.03,
+          "max_ms": 5.95
+        },
+        "BQ5": {
+          "label": "grwt100 3–5",
+          "type": "range",
+          "avg_ms": 6.68,
+          "p95_ms": 8.5,
+          "min_ms": 5.65,
+          "max_ms": 8.5
+        },
+        "BQ6": {
+          "label": "hdg_80head 80–90",
+          "type": "range",
+          "avg_ms": 3.29,
+          "p95_ms": 5.4,
+          "min_ms": 2.53,
+          "max_ms": 5.4
+        },
+        "BQ7": {
+          "label": "pth_v2=5",
+          "type": "categorical",
+          "avg_ms": 4.47,
+          "p95_ms": 6.28,
+          "min_ms": 3.73,
+          "max_ms": 6.28
+        },
+        "BQ8": {
+          "label": "PH + awpr_repro=1",
+          "type": "multi",
+          "avg_ms": 1.95,
+          "p95_ms": 2.21,
+          "min_ms": 1.62,
+          "max_ms": 2.21
+        }
+      }
+    },
+    {
+      "size": 50000,
+      "real_records": 3000,
+      "synthetic_records": 47000,
+      "indexing_ms": 2616,
+      "indexing_mongo_ms": 806,
+      "queries": {
+        "BQ1": {
+          "label": "Prefix 'ir'",
+          "type": "prefix",
+          "avg_ms": 13.78,
+          "p95_ms": 18.26,
+          "min_ms": 11.52,
+          "max_ms": 18.26
+        },
+        "BQ2": {
+          "label": "Keyword 'philippines'",
+          "type": "keyword",
+          "avg_ms": 7.8,
+          "p95_ms": 10.17,
+          "min_ms": 6.54,
+          "max_ms": 10.17
+        },
+        "BQ3": {
+          "label": "Subpop: indx",
+          "type": "filter",
+          "avg_ms": 7.19,
+          "p95_ms": 8.18,
+          "min_ms": 6.54,
+          "max_ms": 8.18
+        },
+        "BQ4": {
+          "label": "Prefix 'ir' + PH",
+          "type": "combined",
+          "avg_ms": 9.72,
+          "p95_ms": 15.63,
+          "min_ms": 8.56,
+          "max_ms": 15.63
+        },
+        "BQ5": {
+          "label": "grwt100 3–5",
+          "type": "range",
+          "avg_ms": 8.44,
+          "p95_ms": 10.81,
+          "min_ms": 6.56,
+          "max_ms": 10.81
+        },
+        "BQ6": {
+          "label": "hdg_80head 80–90",
+          "type": "range",
+          "avg_ms": 7.1,
+          "p95_ms": 11.15,
+          "min_ms": 5.81,
+          "max_ms": 11.15
+        },
+        "BQ7": {
+          "label": "pth_v2=5",
+          "type": "categorical",
+          "avg_ms": 7.43,
+          "p95_ms": 9.32,
+          "min_ms": 6.24,
+          "max_ms": 9.32
+        },
+        "BQ8": {
+          "label": "PH + awpr_repro=1",
+          "type": "multi",
+          "avg_ms": 2.38,
+          "p95_ms": 2.64,
+          "min_ms": 2.13,
+          "max_ms": 2.64
+        }
+      }
+    },
+    {
+      "size": 100000,
+      "real_records": 3000,
+      "synthetic_records": 97000,
+      "indexing_ms": 5256,
+      "indexing_mongo_ms": 1611,
+      "queries": {
+        "BQ1": {
+          "label": "Prefix 'ir'",
+          "type": "prefix",
+          "avg_ms": 18.05,
+          "p95_ms": 24.78,
+          "min_ms": 14.92,
+          "max_ms": 24.78
+        },
+        "BQ2": {
+          "label": "Keyword 'philippines'",
+          "type": "keyword",
+          "avg_ms": 9.53,
+          "p95_ms": 10.73,
+          "min_ms": 8.62,
+          "max_ms": 10.73
+        },
+        "BQ3": {
+          "label": "Subpop: indx",
+          "type": "filter",
+          "avg_ms": 8.45,
+          "p95_ms": 11.15,
+          "min_ms": 7.79,
+          "max_ms": 11.15
+        },
+        "BQ4": {
+          "label": "Prefix 'ir' + PH",
+          "type": "combined",
+          "avg_ms": 13.58,
+          "p95_ms": 18.88,
+          "min_ms": 11.7,
+          "max_ms": 18.88
+        },
+        "BQ5": {
+          "label": "grwt100 3–5",
+          "type": "range",
+          "avg_ms": 7.88,
+          "p95_ms": 8.58,
+          "min_ms": 7.15,
+          "max_ms": 8.58
+        },
+        "BQ6": {
+          "label": "hdg_80head 80–90",
+          "type": "range",
+          "avg_ms": 7.9,
+          "p95_ms": 9.54,
+          "min_ms": 6.88,
+          "max_ms": 9.54
+        },
+        "BQ7": {
+          "label": "pth_v2=5",
+          "type": "categorical",
+          "avg_ms": 8.23,
+          "p95_ms": 9.13,
+          "min_ms": 7.62,
+          "max_ms": 9.13
+        },
+        "BQ8": {
+          "label": "PH + awpr_repro=1",
+          "type": "multi",
+          "avg_ms": 4.04,
+          "p95_ms": 7.48,
+          "min_ms": 3.06,
+          "max_ms": 7.48
+        }
+      }
+    }
+  ]
+}

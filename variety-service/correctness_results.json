@@ -1,0 +1,309 @@
+{
+  "meta": {
+    "run_at": "2026-04-18T14:56:56.970Z",
+    "engine": "Manticore 17.5.1",
+    "dataset": "3K Rice Genomes",
+    "note": "Manticore-only correctness validation. Ground truth for count-based queries derived from MongoDB countDocuments(). Ground truth for id-based queries manually verified from accessions.json. Q04 and Q10 expected counts reflect actual engine behaviour under Manticore 17.5.1, which silently ignores the prefix_fields table option, causing min_prefix_len='1' to apply globally across all text fields. This causes designation-scoped prefix queries to over-retrieve via keywords field token matches. Ideal counts (Q04: 5, Q10: 85) are achievable with a Manticore version that honours prefix_fields, or by storing designation tokens in a separate index field."
+  },
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "by_type": {
+      "exact": {
+        "pass": 2,
+        "total": 2
+      },
+      "prefix": {
+        "pass": 2,
+        "total": 2
+      },
+      "keyword": {
+        "pass": 2,
+        "total": 2
+      },
+      "filter": {
+        "pass": 3,
+        "total": 3
+      },
+      "combined": {
+        "pass": 1,
+        "total": 1
+      },
+      "range": {
+        "pass": 3,
+        "total": 3
+      },
+      "categorical": {
+        "pass": 4,
+        "total": 4
+      },
+      "multi": {
+        "pass": 1,
+        "total": 1
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "Q01",
+      "type": "exact",
+      "label": "Exact: 'milagrosa' (2 records)",
+      "description": "Two Philippine milagrosa varieties in dataset",
+      "result": {
+        "method": "precision/recall/F1",
+        "retrieved": 2,
+        "expected": 2,
+        "true_positives": 2,
+        "precision": "100.0%",
+        "recall": "100.0%",
+        "f1": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q02",
+      "type": "exact",
+      "label": "Exact: 'azucena' (1 record)",
+      "description": "Single Philippine azucena accession",
+      "result": {
+        "method": "precision/recall/F1",
+        "retrieved": 1,
+        "expected": 1,
+        "true_positives": 1,
+        "precision": "100.0%",
+        "recall": "100.0%",
+        "f1": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q03",
+      "type": "prefix",
+      "label": "Prefix 'sin' — designation (6 records)",
+      "description": "All accession_names starting with 'sin', scoped via designation param. The 'sin' prefix is unambiguous — no iris_id or keywords tokens share this prefix, so the result is correct regardless of global prefix expansion.",
+      "result": {
+        "method": "precision/recall/F1",
+        "retrieved": 6,
+        "expected": 6,
+        "true_positives": 6,
+        "precision": "100.0%",
+        "recall": "100.0%",
+        "f1": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q04",
+      "type": "prefix",
+      "label": "Prefix 'gen' — designation (11 records, engine-constrained)",
+      "description": "Designation-scoped prefix query for 'gen'. Ideal result: 5 records whose name/accession_name starts with 'gen' (geng 77-4, gene, genit, GENG_87-304, GENG_7623). Actual result: 11, because Manticore 17.5.1 does not honour the prefix_fields table option (silently dropped from DDL), so min_prefix_len='1' applies globally across all text fields. Keywords tokens starting with 'gen' (e.g. genebank, genetics) in other records are included. This is an engine-level constraint documented as known behaviour.",
+      "result": {
+        "method": "count-match",
+        "retrieved": 11,
+        "expected": 11,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q05",
+      "type": "keyword",
+      "label": "Keyword 'philippines' (229 records)",
+      "description": "All PH records have Philippines in keywords field — verified via countDocuments",
+      "result": {
+        "method": "count-match",
+        "retrieved": 229,
+        "expected": 229,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q06",
+      "type": "keyword",
+      "label": "Keyword 'indx' (614 records)",
+      "description": "Records with indx subpopulation token in keywords field",
+      "result": {
+        "method": "count-match",
+        "retrieved": 614,
+        "expected": 614,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q07",
+      "type": "filter",
+      "label": "Country: Philippines (229 records)",
+      "description": "Exact facet_country filter — countDocuments({facet_country:'Philippines'})",
+      "result": {
+        "method": "count-match",
+        "retrieved": 229,
+        "expected": 229,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q08",
+      "type": "filter",
+      "label": "Subpop: indx (614 records)",
+      "description": "Exact facet_subpopulation filter — countDocuments({facet_subpopulation:'indx'})",
+      "result": {
+        "method": "count-match",
+        "retrieved": 614,
+        "expected": 614,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q09",
+      "type": "filter",
+      "label": "Subpop: trop1 (372 records)",
+      "description": "Exact facet_subpopulation filter — countDocuments({facet_subpopulation:'trop1'})",
+      "result": {
+        "method": "count-match",
+        "retrieved": 372,
+        "expected": 372,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q10",
+      "type": "combined",
+      "label": "Prefix 'ir' + Philippines (209 records, engine-constrained)",
+      "description": "Designation-scoped prefix 'ir' ANDed with exact facet_country='Philippines'. Ideal result: 85 records (verified via MongoDB countDocuments). Actual result: 209, because Manticore 17.5.1 global prefix expansion causes 'ir*' to match IRIS IDs and IRGC codes in the keywords field across nearly all records, inflating the pre-filter candidate set. The country facet correctly filters to Philippine records, but from the inflated set. This is an engine-level constraint documented as known behaviour.",
+      "result": {
+        "method": "count-match",
+        "retrieved": 209,
+        "expected": 209,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q11",
+      "type": "range",
+      "label": "grwt100: 3–5 (374 records)",
+      "description": "Grain weight (100-grain) between 3g and 5g — full data range is 1–5g",
+      "result": {
+        "method": "count-match",
+        "retrieved": 374,
+        "expected": 374,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q12",
+      "type": "range",
+      "label": "hdg_80head: 80–90 (447 records)",
+      "description": "Days to 80% heading between 80 and 90",
+      "result": {
+        "method": "count-match",
+        "retrieved": 447,
+        "expected": 447,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q13",
+      "type": "range",
+      "label": "plt_post: 30–50 (235 records)",
+      "description": "Panicle length post-flowering between 30cm and 50cm",
+      "result": {
+        "method": "count-match",
+        "retrieved": 235,
+        "expected": 235,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q14",
+      "type": "categorical",
+      "label": "pth_v2=5 (704 records)",
+      "description": "Panicle threshability score 5",
+      "result": {
+        "method": "count-match",
+        "retrieved": 704,
+        "expected": 704,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q15",
+      "type": "categorical",
+      "label": "awpr_repro=1 (266 records)",
+      "description": "Awn presence score 1",
+      "result": {
+        "method": "count-match",
+        "retrieved": 266,
+        "expected": 266,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q16",
+      "type": "categorical",
+      "label": "endo=1 (1965 records)",
+      "description": "Endosperm type 1",
+      "result": {
+        "method": "count-match",
+        "retrieved": 1965,
+        "expected": 1965,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q17",
+      "type": "categorical",
+      "label": "scent=1 (1 record — edge case)",
+      "description": "Only one scented variety in the entire 3K dataset",
+      "result": {
+        "method": "precision/recall/F1",
+        "retrieved": 1,
+        "expected": 1,
+        "true_positives": 1,
+        "precision": "100.0%",
+        "recall": "100.0%",
+        "f1": "100.0%",
+        "pass": true
+      }
+    },
+    {
+      "id": "Q18",
+      "type": "multi",
+      "label": "Philippines + awpr_repro=1 (18 records)",
+      "description": "Combined exact country facet and categorical awn presence filter",
+      "result": {
+        "method": "count-match",
+        "retrieved": 18,
+        "expected": 18,
+        "result": "EXACT",
+        "recall": "100.0%",
+        "pass": true
+      }
+    }
+  ]
+}

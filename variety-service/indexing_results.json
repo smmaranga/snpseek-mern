@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "records": 3000,
+    "batch_size": 500,
+    "runs": 5,
+    "note": "Client-side timing from Node.js. Manticore uses TRUNCATE between runs. MongoDB Local uses localhost:27017. Atlas uses cloud URI from MONGO_URI."
+  },
+  "results": {
+    "manticore": {
+      "times_ms": [
+        328,
+        152,
+        145,
+        281,
+        121
+      ],
+      "avg_ms": 205,
+      "min_ms": 121,
+      "max_ms": 328,
+      "per_record_ms": 0.068
+    },
+    "mongodb": {
+      "note": "Local MongoDB instance (localhost:27017)",
+      "times_ms": [
+        84,
+        60,
+        67,
+        56,
+        46
+      ],
+      "avg_ms": 63,
+      "min_ms": 46,
+      "max_ms": 84,
+      "per_record_ms": 0.021
+    },
+    "atlas": {
+      "note": "Atlas cloud instance via MONGO_URI, network overhead included",
+      "times_ms": [
+        3882,
+        3708,
+        3655,
+        3940,
+        3646
+      ],
+      "avg_ms": 3766,
+      "min_ms": 3646,
+      "max_ms": 3940,
+      "per_record_ms": 1.255
+    }
+  }
+}
