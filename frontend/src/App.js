@@ -15,6 +15,7 @@ import AboutPage from "./pages/AboutPage";
 import ProtectedRoute from "./components/ProtectedRoute";
 import MyLists from "./pages/MyLists";
 import PHGVisualizationPage from "./pages/PHGVisualization";
+import VarietySearch from './pages/VarietySearch';
 
 function App() {
 
@@ -69,6 +70,7 @@ function App() {
           <Route path="/phg-visualization" element={<ProtectedRoute><PHGVisualizationPage /></ProtectedRoute>} />
           <Route path="/my-lists" element={<ProtectedRoute><MyLists /></ProtectedRoute>} />
           <Route path="/about" element={<AboutPage />} />
+          <Route path="/search-variety" element={<VarietySearch />} />
         </Routes>
       </main>
     </Router>

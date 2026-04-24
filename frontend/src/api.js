@@ -666,4 +666,182 @@ export const exchangeDrupalToken = async (drupalToken) => {
     }
 };
 
+export const searchVarieties = async ({
+    designation = '',
+    accession = '',
+    assayId = '',
+    query = '',        // kept for exact lookup fallback
+    exact = false,
+    subpopulation = '',
+    country = '',
+    quantFilters = {},
+    catFilters = {}
+} = {}) => {
+    const params = new URLSearchParams();
+
+    if (exact) params.set('exact', 'true');
+    if (query)       params.set('q', query);          // exact path only
+    if (designation) params.set('designation', designation);
+    if (accession)   params.set('accession', accession);
+    if (assayId)     params.set('assayId', assayId);
+    if (subpopulation) params.set('subpopulation', subpopulation);
+    if (country)     params.set('country', country);
+
+    for (const [field, { min, max }] of Object.entries(quantFilters)) {
+        if (min !== '' && min !== undefined) params.set(`${field}_min`, min);
+        if (max !== '' && max !== undefined) params.set(`${field}_max`, max);
+    }
+
+    for (const [field, val] of Object.entries(catFilters)) {
+        if (val) params.set(field, val);
+    }
+
+    const res = await fetch(`/api/varieties/search?${params}`);
+    if (!res.ok) throw new Error(`Search failed: ${res.status}`);
+    return res.json();
+};
+
+// Add this function to api.js near searchVarieties
+
+/**
+ * Exact iris_id lookup — used when clicking an autocomplete suggestion
+ * @param {string} irisId
+ * @returns {Promise<object>} { results: Array, elapsed_ms: number }
+ */
+export const exactSearchVariety = async (irisId) => {
+    try {
+        const response = await API.get("/api/varieties/search", {
+            params: { q: irisId, exact: "true" }
+        });
+        const rows = Array.isArray(response.data?.results) ? response.data.results : [];
+        return {
+            results: rows.map((row) => ({
+                ...row,
+                name: (row.name && row.name !== 'unknown') ? row.name : (row.accession_name || row.designation || ""),
+                irisId: row.irisId || row.iris_id || "",
+                accession: row.accession || "",
+                subpopulation: row.subpopulation || "",
+                country: row.country || ""
+            })),
+            elapsed_ms: response.data?.elapsed_ms || 0
+        };
+    } catch (error) {
+        console.error("API Error exact searching variety:", error.response?.data || error.message);
+        throw formatErrorForThrowing(error);
+    }
+};
+
+/**
+ * Fetch all varieties from MongoDB (default list)
+ * @returns {Promise<object>} { results, total, page, limit, totalPages }
+ */
+export const fetchAllVarieties = async (params = {}) => {
+    try {
+        const response = await API.get("/api/varieties", { params });
+        console.log("API: Received varieties data:", response.data);
+
+        // paginated backend shape
+        if (Array.isArray(response.data?.results)) {
+            const rows = response.data.results.map((row) => ({
+                ...row,
+                name: (row.name && row.name !== 'unknown') ? row.name : (row.accession_name || row.designation || ""),
+                irisId: row.irisId || row.iris_id || "",
+                accession: row.accession || "",
+                subpopulation: row.subpopulation || "",
+                country: row.country || ""
+            }));
+
+            return {
+                results: rows,
+                total: response.data?.total || 0,
+                page: response.data?.page || 1,
+                limit: response.data?.limit || 100,
+                totalPages: response.data?.totalPages || 1
+            };
+        }
+
+        // old array-only backend shape
+        if (Array.isArray(response.data)) {
+            const rows = response.data.map((row) => ({
+                ...row,
+                name: (row.name && row.name !== 'unknown') ? row.name : (row.accession_name || row.designation || ""),
+                irisId: row.irisId || row.iris_id || "",
+                accession: row.accession || "",
+                subpopulation: row.subpopulation || "",
+                country: row.country || ""
+            }));
+
+            return {
+                results: rows,
+                total: rows.length,
+                page: 1,
+                limit: rows.length,
+                totalPages: 1
+            };
+        }
+
+        return {
+            results: [],
+            total: 0,
+            page: 1,
+            limit: 100,
+            totalPages: 1
+        };
+    } catch (error) {
+        console.error("API Error fetching varieties:", error.response?.data || error.message);
+        throw formatErrorForThrowing(error);
+    }
+};
+
+/**
+ * Fetch suggestions
+ */
+export const fetchSuggestions = async () => {
+    try {
+        const response = await API.get("/api/varieties/suggestions");
+        const rows = Array.isArray(response.data) ? response.data : [];
+ 
+        return rows.map((row) => ({
+            name: (row.name && row.name !== 'unknown') ? row.name : (row.accession_name || row.designation || ""),
+            raw_name: row.raw_name || row.accession_name || row.name || "",
+            accession: row.accession || "",
+            irisId: row.irisId || row.iris_id || "",
+            country: row.country || "",
+        }));
+    } catch (error) {
+        console.error("API Error fetching suggestions:", error.response?.data || error.message);
+        throw formatErrorForThrowing(error);
+    }
+};
+
+/**
+ * Search varieties using MongoDB regex (for benchmarking)
+ * @param {string} query
+ * @returns {Promise<object>} { results: Array, elapsed_ms: number }
+ */
+export const searchVarietiesMongo = async (query) => {
+    try {
+        const response = await API.get("/api/varieties/mongo-search", {
+            params: { q: query || "" }
+        });
+
+        const rows = Array.isArray(response.data?.results) ? response.data.results : [];
+
+        return {
+            results: rows.map((row) => ({
+                ...row,
+                name: (row.name && row.name !== 'unknown') ? row.name : (row.accession_name || row.designation || ""),
+                irisId: row.irisId || row.iris_id || "",
+                accession: row.accession || "",
+                subpopulation: row.subpopulation || "",
+                country: row.country || ""
+            })),
+            elapsed_ms: response.data?.elapsed_ms || 0
+        };
+    } catch (error) {
+        console.error("API Error searching varieties (MongoDB):", error.response?.data || error.message);
+        throw formatErrorForThrowing(error);
+    }
+};
+
 export default API;

@@ -1,0 +1,483 @@
+/* VarietySearch.css — matches SNP-MERN dark theme */
+
+.variety-search-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 1.5rem;
+    max-width: 1400px;
+    margin: 1rem auto;
+    padding: 1rem;
+    align-items: start;
+}
+
+/* ── Left Panel ── */
+.vs-form-panel {
+    background-color: var(--background-secondary, #112240);
+    border: 1px solid var(--border-color, #233554);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow, 0 8px 25px -8px rgba(2,12,27,0.6));
+}
+
+.vs-panel-title {
+    color: var(--text-primary, #e6f1ff);
+    font-size: 1.1rem;
+    font-weight: 600;
+    padding: 1rem 1.25rem;
+    margin: 0;
+    border-bottom: 1px solid var(--border-color, #233554);
+    background-color: var(--background-secondary, #112240);
+}
+
+.vs-form {
+    display: flex;
+    flex-direction: column;
+}
+
+/* ── Accordion ── */
+.vs-accordion {
+    border-bottom: 1px solid var(--border-color, #233554);
+}
+
+.vs-accordion__header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1.25rem;
+    background-color: #1a5c3a;
+    color: #fff;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    transition: background-color 0.2s;
+}
+
+.vs-accordion__header:hover {
+    background-color: #164d30;
+}
+
+.vs-accordion__header--collapsed {
+    background-color: #1a5c3a;
+    opacity: 0.75;
+}
+
+.vs-accordion__body {
+    padding: 0.85rem 1.25rem 1rem;
+    background-color: var(--background-secondary, #112240);
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+/* ── Fields ── */
+.vs-field {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.vs-label {
+    font-size: 0.82rem;
+    color: var(--text-secondary, #ccd6f6);
+    font-weight: 500;
+}
+
+.vs-input {
+    padding: 0.4rem 0.6rem;
+    background-color: var(--background-primary, #0a192f);
+    border: 1px solid var(--border-color-light, #304a7c);
+    border-radius: 4px;
+    color: var(--text-primary, #e6f1ff);
+    font-size: 0.82rem;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.2s;
+    font-family: inherit;
+}
+
+.vs-input:focus {
+    outline: none;
+    border-color: var(--accent-primary, #64ffda);
+    box-shadow: 0 0 0 2px rgba(100, 255, 218, 0.2);
+}
+
+.vs-input::placeholder {
+    color: var(--text-muted, #8892b0);
+    font-size: 0.78rem;
+}
+
+/* Variety set display */
+.vs-variety-set {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.6rem;
+    background-color: var(--background-primary, #0a192f);
+    border: 1px solid var(--border-color-light, #304a7c);
+    border-radius: 4px;
+    font-size: 0.82rem;
+    color: var(--text-primary, #e6f1ff);
+}
+
+.vs-variety-set__icon {
+    color: var(--text-muted, #8892b0);
+}
+
+/* ── Action Buttons ── */
+.vs-actions {
+    display: flex;
+    gap: 0.75rem;
+    padding: 1rem 1.25rem;
+    justify-content: center;
+    border-top: 1px solid var(--border-color, #233554);
+    margin-top: 0.5rem;
+}
+
+/* ── Right Panel ── */
+.vs-results-panel {
+    background-color: var(--background-secondary, #112240);
+    border: 1px solid var(--border-color, #233554);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow, 0 8px 25px -8px rgba(2,12,27,0.6));
+}
+
+.vs-results-header {
+    padding: 0.85rem 1.25rem;
+    border-bottom: 1px solid var(--border-color, #233554);
+    background-color: var(--background-tertiary, #1f2d4a);
+}
+
+.vs-results-header h3 {
+    margin: 0;
+    font-size: 1rem;
+    color: var(--text-secondary, #ccd6f6);
+    font-weight: 600;
+    border: none;
+    padding: 0;
+}
+
+/* ── Table extras ── */
+.vs-table th,
+.vs-table td {
+    white-space: nowrap;
+}
+
+.vs-iris-id {
+    font-family: 'Courier New', monospace;
+    font-size: 0.82rem;
+    color: var(--text-muted, #8892b0);
+}
+
+.vs-keywords {
+    font-size: 0.78rem;
+    color: var(--text-muted, #8892b0);
+    max-width: 250px;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Subpopulation badges */
+.vs-subpop {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    padding: 0.18rem 0.5rem;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background-color: var(--background-tertiary, #1f2d4a);
+    color: var(--text-secondary, #ccd6f6);
+    border: 1px solid var(--border-color-light, #304a7c);
+}
+
+.vs-subpop--ind1, .vs-subpop--ind2, .vs-subpop--ind3 {
+    background-color: rgba(100, 180, 255, 0.12);
+    color: #77b5ff;
+    border-color: rgba(100, 180, 255, 0.25);
+}
+
+.vs-subpop--trop1, .vs-subpop--trop2 {
+    background-color: rgba(100, 255, 218, 0.1);
+    color: var(--accent-primary, #64ffda);
+    border-color: rgba(100, 255, 218, 0.2);
+}
+
+.vs-subpop--admix {
+    background-color: rgba(200, 150, 255, 0.1);
+    color: #c896ff;
+    border-color: rgba(200, 150, 255, 0.2);
+}
+
+.vs-subpop--aro {
+    background-color: rgba(255, 200, 100, 0.1);
+    color: #ffc864;
+    border-color: rgba(255, 200, 100, 0.2);
+}
+
+.vs-subpop--temp {
+    background-color: rgba(255, 150, 100, 0.1);
+    color: #ff9664;
+    border-color: rgba(255, 150, 100, 0.2);
+}
+
+.vs-subpop--indx {
+    background-color: rgba(100, 150, 255, 0.1);
+    color: #6496ff;
+    border-color: rgba(100, 150, 255, 0.2);
+}
+
+/* ── Autocomplete dropdown — dark theme ── */
+.vs-autocomplete-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.vs-autocomplete-dropdown {
+    position: absolute;
+    top: calc(100% + 3px);
+    left: 0;
+    right: 0;
+    background-color: var(--background-primary, #0a192f);
+    border: 1px solid var(--accent-primary, #64ffda);
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(2, 12, 27, 0.7);
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 999;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+}
+
+.vs-autocomplete-dropdown::-webkit-scrollbar { width: 4px; }
+.vs-autocomplete-dropdown::-webkit-scrollbar-track { background: var(--background-secondary, #112240); }
+.vs-autocomplete-dropdown::-webkit-scrollbar-thumb { background: var(--border-color-light, #304a7c); border-radius: 2px; }
+
+.vs-autocomplete-item {
+    padding: 7px 12px;
+    font-size: 0.8rem;
+    color: var(--text-secondary, #ccd6f6);
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    transition: background 0.1s, color 0.1s;
+}
+
+.vs-autocomplete-item:hover,
+.vs-autocomplete-item--active {
+    background-color: rgba(100, 255, 218, 0.1);
+    color: var(--accent-primary, #64ffda);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .variety-search-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ── Phenotype section labels ── */
+.vs-trait-section-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-primary, #64ffda);
+    margin: 12px 0 6px 0;
+    padding-bottom: 4px;
+    border-bottom: 1px solid var(--border-color, #233554);
+}
+
+.vs-trait-section-label--cat {
+    margin-top: 16px;
+}
+
+.vs-field--trait {
+    margin-bottom: 8px;
+}
+
+.vs-field--trait .vs-label {
+    font-size: 0.72rem;
+    margin-bottom: 3px;
+}
+
+/* ── Range inputs ── */
+.vs-range-inputs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.vs-input--range {
+    width: 0;
+    flex: 1;
+    min-width: 0;
+    -moz-appearance: textfield;
+}
+
+.vs-input--range::-webkit-inner-spin-button,
+.vs-input--range::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.vs-range-sep {
+    color: var(--text-muted, #8892b0);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* ── Phenotype filter badge ── */
+.vs-filter-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent-primary, #64ffda);
+    color: var(--background-primary, #0a192f);
+    font-size: 0.65rem;
+    font-weight: 700;
+    border-radius: 10px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 5px;
+    margin-left: 6px;
+    vertical-align: middle;
+    line-height: 1;
+}
+
+/* ── Clear trait filters button ── */
+.vs-clear-traits-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 5px 0;
+    background: none;
+    border: 1px solid var(--border-color-light, #304a7c);
+    border-radius: 4px;
+    color: var(--text-muted, #8892b0);
+    font-size: 0.75rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.vs-clear-traits-btn:hover {
+    background: rgba(100, 255, 218, 0.05);
+    color: var(--accent-primary, #64ffda);
+    border-color: var(--accent-primary, #64ffda);
+}
+
+/* ── Empty note ── */
+.vs-empty-note {
+    font-size: 0.78rem;
+    color: var(--text-muted, #8892b0);
+    margin: 4px 0;
+    font-style: italic;
+}
+
+/* ── Trait filter rows (multi-row selector with + button) ── */
+.vs-trait-selector {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 4px;
+}
+
+.vs-trait-filter-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.vs-trait-filter-row__select {
+    flex: 1;
+    min-width: 130px;
+}
+
+.vs-trait-filter-row__value {
+    flex: 1;
+    min-width: 110px;
+}
+
+.vs-trait-filter-row__remove {
+    background: none;
+    border: 1px solid var(--border-color-light, #304a7c);
+    border-radius: 4px;
+    cursor: pointer;
+    color: var(--text-muted, #8892b0);
+    font-size: 14px;
+    line-height: 1;
+    padding: 3px 7px;
+    flex-shrink: 0;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.vs-trait-filter-row__remove:hover {
+    color: #ff6b6b;
+    border-color: #ff6b6b;
+}
+
+/* ── + Add trait button ── */
+.vs-trait-add-btn {
+    background: none;
+    border: 1px dashed var(--border-color-light, #304a7c);
+    border-radius: 4px;
+    color: var(--text-muted, #8892b0);
+    cursor: pointer;
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    text-align: left;
+    width: fit-content;
+    margin-top: 2px;
+    transition: border-color 0.15s, color 0.15s;
+}
+
+.vs-trait-add-btn:hover {
+    border-color: var(--accent-primary, #64ffda);
+    color: var(--accent-primary, #64ffda);
+}
+
+/* ── Pagination ── */
+.vs-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    border-top: 1px solid var(--border-color, #233554);
+}
+
+.vs-pagination__info {
+    font-size: 0.82rem;
+    color: var(--text-secondary, #ccd6f6);
+}
+
+.vs-pagination__total {
+    color: var(--text-muted, #8892b0);
+}
+
+/* ── Trait summary in results table ── */
+.vs-trait-summary {
+    font-size: 0.75rem;
+    color: var(--text-secondary, #ccd6f6);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.vs-trait-key {
+    color: var(--text-muted, #8892b0);
+    margin-right: 4px;
+}
+
+.vs-no-trait {
+    color: var(--text-muted, #8892b0);
+}

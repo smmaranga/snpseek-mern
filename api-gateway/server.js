@@ -231,6 +231,38 @@ app.use(
     })
 );
 
+// --- VARIETY SERVICE ---
+app.use(
+  `${API_BASE_URL}/varieties`, // Path: /api/varieties/...
+  proxy(process.env.VARIETY_SERVICE_URL, {
+      proxyReqPathResolver: (req) => {
+          return `/varieties${req.url}`; // Forward as-is: /varieties, /varieties/search
+      },
+      proxyReqOptDecorator: (proxyReqOpts, srcReq) => {
+          proxyReqOpts.headers["Content-Type"] = "application/json";
+
+          // Optional: forward user info if needed
+          if (srcReq.user && srcReq.user.id) {
+              proxyReqOpts.headers['X-User-Id'] = srcReq.user.id;
+              console.log(`Gateway: Forwarding to Variety Service WITH X-User-Id: ${srcReq.user.id}`);
+          }
+
+          return proxyReqOpts;
+      },
+      proxyReqBodyDecorator: (bodyContent, srcReq) => {
+          return bodyContent ? JSON.stringify(bodyContent) : '{}';
+      },
+      proxyErrorHandler: (err, res, next) => {
+          console.error('Proxy Error (Variety Service):', err);
+          if (err.code === 'ECONNREFUSED') {
+              res.status(503).json({ message: 'Variety service unavailable or connection refused.' });
+          } else {
+              res.status(502).json({ message: 'Bad Gateway: Error communicating with Variety Service.' });
+          }
+      }
+  })
+);
+
 // ✅ API Gateway status check (remains public)
 app.get("/", (req, res) => {
     res.send("API Gateway is Running...");

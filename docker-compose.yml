@@ -91,5 +91,23 @@ services:
     networks:
       - mern-network
 
+  # ============================
+  # MANTICORE
+  # ============================
+#   manticore:
+#     image: manticoresearch/manticore
+#     container_name: manticore
+#     ports:
+#       - "9306:9306"
+#       - "9308:9308"
+#     volumes:
+#       - manticore_data:/var/lib/manticore
+#     restart: unless-stopped
+#     networks:
+#       - mern-network
+
+# volumes:
+#   manticore_data:
+
 networks:
   mern-network:
