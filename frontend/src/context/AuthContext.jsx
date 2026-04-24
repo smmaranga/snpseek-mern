@@ -60,6 +60,23 @@ export const AuthProvider = ({ children }) => {
         }
     }, [logout]);
 
+    const login = useCallback(async (credentials) => {
+        setIsLoading(true);
+        try {
+            const data = await apiLoginUser(credentials);
+            if (data?.token) {
+                await authenticateWithToken(data.token, 'login', data.user);
+                return { success: true };
+            }
+            return { success: false, message: 'No token received.' };
+        } catch (error) {
+            console.error("AuthContext: Login failed.", error);
+            return { success: false, message: error?.message || 'Login failed.' };
+        } finally {
+            setIsLoading(false);
+        }
+    }, [authenticateWithToken]);
+
 
     useEffect(() => {
         console.log("AuthContext Mount Effect: Initializing auth checks and iframe detection...");
